@@ -108,4 +108,15 @@ class FileController extends Controller
         // Storage::delete(Storage::files());
 
     }
+
+    public function deleteFolder()
+    {
+        Storage::deleteDirectory("documents");
+    }
+
+    public function createFolder()
+    {
+        Storage::makeDirectory("documentos");
+        Storage::makeDirectory("documentos/teste");
+    }
 }
