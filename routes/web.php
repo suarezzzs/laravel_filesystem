@@ -10,3 +10,8 @@ Route::get("/storage_local_append", [FileController::class, "storageLocalAppend"
 
 Route::get("/storage_local_read", [FileController::class, "storageLocalRead"])->name("storage.local.read");
 Route::get("/storage_local_read_multi", [FileController::class, "storageLocalReadMulti"])->name("storage.local.read.multi");
+
+Route::get("/storage_local_check_file", [FileController::class, "storageLocalCheckFile"])->name("storage.local.check.file");
+
+Route::get("/storage_local_check_json", [FileController::class, "storeJson"])->name("storage_local_check_json");
+Route::get("/storage_local_read_json", [FileController::class, "readJson"])->name("storage_local_read_json");

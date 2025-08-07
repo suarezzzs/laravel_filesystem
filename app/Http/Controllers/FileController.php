@@ -43,4 +43,51 @@ class FileController extends Controller
             echo " <p>$line</p>";
         }
     }
+
+    public function storageLocalCheckFile()
+    {
+        $exists = Storage::exists("file1.txt");
+
+        if($exists){
+            echo "O ficheiro existe";
+        } else {
+            echo "O ficheiro não existe";
+        }
+
+        echo "<br";
+
+        if(Storage::missing("file1.txt")){
+            echo "O ficheiro não existe";
+        } else {
+            echo "O ficheiro existe";
+        }
+    }
+
+    public function storeJson()
+    {
+        $data = [
+            [
+                "name" => "joão",
+                "email" => "joao@gmail.com",
+            ],
+            [
+                "name" => "ana",
+                "email" => "ana@gmail.com",
+            ],
+            [
+                "name" => "carlos",
+                "email" => "carlos@gmail.com",
+            ],
+        ];
+
+        Storage::put("data.json", json_encode($data));
+        echo "Ficheiro json criado";
+    }
+
+    public function readjson()
+    {
+        $data = Storage::json("data.json");
+        echo "<pre>";
+        print_r($data);
+    }
 }
