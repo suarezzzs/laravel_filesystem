@@ -90,4 +90,22 @@ class FileController extends Controller
         echo "<pre>";
         print_r($data);
     }
+
+    public function listFiles()
+    {
+        $files = Storage::files();
+
+        echo "<pre>";
+        print_r($files);
+    }
+
+    public function deleteFile()
+    {
+        Storage::delete("file1.txt");
+        echo " ficheiro removido com sucesso! ";
+
+        // delete all files
+        // Storage::delete(Storage::files());
+
+    }
 }

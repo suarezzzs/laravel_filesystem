@@ -18,6 +18,9 @@
                     
                     <a href="{{ route("storage_local_check_json")}}" class="btn btn-primary">Guardar Json</a>
                     <a href="{{ route("storage_local_read_json")}}" class="btn btn-primary">Ler Json</a>
+                    <a href="{{ route("storage_local_list")}}" class="btn btn-primary">Listar Arquivos</a>
+                    <a href="{{ route("storage.local.delete")}}" class="btn btn-primary">Eliminar Arquivo</a>
+                    
                 </div>
             </div>
         </div>

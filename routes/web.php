@@ -15,3 +15,7 @@ Route::get("/storage_local_check_file", [FileController::class, "storageLocalChe
 
 Route::get("/storage_local_check_json", [FileController::class, "storeJson"])->name("storage_local_check_json");
 Route::get("/storage_local_read_json", [FileController::class, "readJson"])->name("storage_local_read_json");
+
+Route::get("/storage_local_list", [FileController::class, "listFiles"])->name("storage_local_list");
+
+Route::get("/storage_local_delete", [FileController::class, "deleteFile"])->name("storage.local.delete");
