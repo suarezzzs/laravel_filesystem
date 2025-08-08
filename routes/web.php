@@ -23,3 +23,16 @@ Route::get("/storage_local_delete", [FileController::class, "deleteFile"])->name
 // folders
 Route::get("/storage_local_delete_folder", [FileController::class, "deleteFolder"])->name("storage.local.delete.folder");
 Route::get("/storage_local_create_folder", [FileController::class, "createFolder"])->name("storage.local.create.folder");
+
+Route::get("/storage_local_list_files_metadata", [FileController::class, "listFilesWithMetadata"])->name("storage.local.list.fales.metadata");
+
+Route::get("/storage_local_list_for_download", [FileController::class, "listFilesForDownload"])->name("storage.local.list.for.download");
+
+//download
+
+Route::get("/download/{file}",  function($file){
+    return response()->download("storage/" . $file);
+})->name("download");
+
+// upload
+Route::post("/storage_local_upload", [FileController::class, "uploadFile"])->name("storage.local.list.upload");
